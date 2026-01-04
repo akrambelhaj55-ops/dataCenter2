@@ -1,26 +1,43 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Features;
+use Livewire\Volt\Volt;
+use App\Http\Controllers\ResourceController;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\AdminController;
 
-Route::view('/', 'pages.guest_home')->name('guest.home');
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
 
-// Auth (vues front)
-Route::view('/login', 'auth.login')->name('login');
-Route::view('/register', 'auth.register')->name('register');
+// --- ACCÈS PUBLIC / INVITÉ ---
+// Permet de voir le matériel sans être forcément connecté 
+Route::get('/resources', [ResourceController::class, 'index'])->name('resources.index');
 
-// Espace utilisateur
-Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'pages.dashboard')->name('dashboard');
-    Route::view('/reservations', 'pages.dashboard')->name('reservations.index'); // liste intégrée au dashboard
-    Route::view('/resources', 'pages.dashboard')->name('resources.index'); // filtres intégrés au dashboard
 
-    // Responsable technique
-    Route::view('/responsable', 'pages.responsable')->name('responsable.index');
-    Route::view('/responsable/requests', 'pages.responsable')->name('responsable.requests');
+// --- ACCÈS UTILISATEURS CONNECTÉS ---
+Route::middleware(['auth'])->group(function () {
+    
+    // Voir ses propres réservations
+    Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
+    
+    // Faire une nouvelle demande de réservation
+    Route::post('/reserver', [ReservationController::class, 'store'])->name('reservations.store');
+});
+Route::middleware(['auth', 'role:manager'])->group(function () {
+    // Page pour voir les demandes en attente
+    Route::get('/manager/requests', [ReservationController::class, 'manage'])->name('manager.requests');
+    
+    // Actions de validation
+    Route::patch('/reservations/{reservation}/approve', [ReservationController::class, 'approve'])->name('reservations.approve');
+    Route::patch('/reservations/{reservation}/reject', [ReservationController::class, 'reject'])->name('reservations.reject');
+});
 
-    // Administrateur
-    Route::view('/admin', 'pages.admin')->name('admin.index');
-    Route::view('/admin/users', 'pages.admin')->name('admin.users');
-    Route::view('/admin/stats', 'pages.admin')->name('admin.stats');
-    Route::view('/admin/maintenance', 'pages.admin')->name('admin.maintenance');
+// --- ACCÈS ADMINISTRATEUR ---
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/users', [AdminController::class, 'index'])->name('admin.users');
+    Route::get('/admin/stats', [AdminController::class, 'stats'])->name('admin.stats');
 });
