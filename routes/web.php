@@ -37,7 +37,9 @@ Route::middleware(['auth', 'role:manager'])->group(function () {
 
 // --- ACCÈS ADMINISTRATEUR ---
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'role:admin','check_active'])->group(function () {
     Route::get('/admin/users', [AdminController::class, 'index'])->name('admin.users');
     Route::get('/admin/stats', [AdminController::class, 'stats'])->name('admin.stats');
+    // Nouvelle route pour le bannissement
+    Route::patch('/admin/users/{user}/toggle', [AdminController::class, 'toggleStatus'])->name('admin.users.toggle');
 });
