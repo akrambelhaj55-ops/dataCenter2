@@ -1,17 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Inventaire Data Center</title>
-    <style>
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { background-color: #f4f4f4; }
-        .status-available { color: green; font-weight: bold; }
-        .status-busy { color: red; font-weight: bold; }
-    </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('content')
+<div class="py-12 px-6">
+    <h1 class="text-2xl font-bold mb-6">Inventaire du Matériel</h1>
+    <table class="min-w-full border-collapse">
+        </table>
+</div>
+@endsection
     <h1>Inventaire du Matériel</h1>
 
     <table>

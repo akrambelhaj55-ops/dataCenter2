@@ -17,9 +17,11 @@ class RoleMiddleware
 {
     // 1. Vérifie si l'utilisateur est connecté
     // 2. Vérifie si son rôle correspond à celui attendu
-    if (!$request->user() || $request->user()->role !== $role) {
-        return redirect('/dashboard')->with('error', "Vous n'avez pas l'autorisation d'accéder à cette page.");
-    }
+   
+if (!$request->user() || $request->user()->role !== $role) {
+   
+    abort(403, "Erreur de rôle : Votre rôle est '" . ($request->user()->role ?? 'aucun') . "' mais '" . $role . "' est requis.");
+}
 
     return $next($request);
 }

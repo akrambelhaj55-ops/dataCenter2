@@ -1,56 +1,36 @@
-<!-- resources/views/layouts/app.blade.php -->
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>@yield('title', 'Data Center Manager')</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-  <header class="topbar" role="banner" aria-label="Barre supérieure">
-    <div class="brand">DC Manager</div>
-    <x-navbar />
-  </header>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  <div class="layout">
-    <aside class="sidebar" role="navigation" aria-label="Navigation latérale">
-      <ul>
-        <li><a href="{{ route('guest.home') }}">Accueil</a></li>
-        <li><a href="{{ route('resources.index') }}">Ressources</a></li>
-        @auth
-          <li><a href="{{ route('reservations.index') }}">Mes demandes</a></li>
-          @can('responsable')
-            <li><a href="{{ route('responsable.index') }}">Responsable</a></li>
-            <li><a href="{{ route('responsable.requests') }}">Demandes reçues</a></li>
-          @endcan
-          @can('admin')
-            <li><a href="{{ route('admin.index') }}">Administration</a></li>
-            <li><a href="{{ route('admin.stats') }}">Statistiques</a></li>
-            <li><a href="{{ route('admin.maintenance') }}">Maintenance</a></li>
-          @endcan
-        @endauth
-      </ul>
-    </aside>
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
-    <main class="content" role="main">
-      @if(session('success'))
-        <x-alert type="success" :message="session('success')" />
-      @endif
-      @if(session('error'))
-        <x-alert type="error" :message="session('error')" />
-      @endif
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-      @yield('content')
-    </main>
-  </div>
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-100">
+            @include('layouts.navigation')
 
-  <footer class="footer" role="contentinfo">
-    <small>&copy; {{ date('Y') }} Data Center Manager</small>
-  </footer>
+            <!-- Page Heading -->
+            @isset($header)
+                <header class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
 
-  <script src="{{ asset('js/app.js') }}" defer></script>
-  @stack('scripts')
-</body>
+            <!-- Page Content -->
+            <main>
+                @yield('content')
+            </main>
+        </div>
+    </body>
 </html>

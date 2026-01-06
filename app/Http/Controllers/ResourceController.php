@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Resource;
 use App\Models\Category;
 use Illuminate\Http\Request;
-
+use App\Http\Requests\StoreResourceRequest;
 class ResourceController extends Controller
 {
     // Liste des ressources disponibles pour les utilisateurs
@@ -21,4 +21,11 @@ class ResourceController extends Controller
     {
         return view('resources.show', compact('resource'));
     }
+    public function store(StoreResourceRequest $request)
+{
+    // Si le code arrive ici, c'est que les données sont DÉJÀ validées
+    Resource::create($request->validated());
+
+    return redirect()->route('resources.index')->with('success', 'Matériel ajouté avec succès !');
+}
 }

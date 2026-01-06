@@ -7,6 +7,7 @@ use Livewire\Volt\Volt;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,7 +20,11 @@ Route::get('/resources', [ResourceController::class, 'index'])->name('resources.
 
 // --- ACCÈS UTILISATEURS CONNECTÉS ---
 Route::middleware(['auth'])->group(function () {
-    
+    Route::middleware('auth')->group(function () {
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    });
     // Voir ses propres réservations
     Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
     
@@ -43,3 +48,4 @@ Route::middleware(['auth', 'role:admin','check_active'])->group(function () {
     // Nouvelle route pour le bannissement
     Route::patch('/admin/users/{user}/toggle', [AdminController::class, 'toggleStatus'])->name('admin.users.toggle');
 });
+require __DIR__.'/auth.php';

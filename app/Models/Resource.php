@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Resource extends Model
 {
+    protected $fillable = [
+        'name',
+        'category_id',
+        'location',
+        'specifications',
+        'status', 
+    ];
     public function category()
 {
     return $this->belongsTo(Category::class);

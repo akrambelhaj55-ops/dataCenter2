@@ -1,4 +1,11 @@
 <!-- resources/views/pages/dashboard.blade.php -->
+<form method="POST" action="{{ route('logout') }}">
+  @csrf
+  <button type="submit" style="color: red; font-weight: bold;">
+      [BACKEND TEST] Se déconnecter
+  </button>
+</form>
+<hr>
 @extends('layouts.app')
 @section('title', 'Tableau de bord')
 
