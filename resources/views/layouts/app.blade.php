@@ -1,36 +1,60 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="fr">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'DataCenter Manager')</title>
+    <link rel="stylesheet" href="{{ asset('css/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+<body>
+    <div class="dashboard-grid">
+        <aside class="sidebar">
+            <div style="margin-bottom: 2rem; font-weight: bold; font-size: 1.25rem;">
+                DC Manager
+            </div>
+            <nav>
+                <ul>
+                    @if(in_array(Auth::user()->role, ['admin', 'manager']))
+                        <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                    @endif
+                    {{-- <li><a href="{{ route('resources.index') }}">Resources</a></li> --}}
+                    {{-- @can('manage-users') --}}
+                    {{-- <li><a href="{{ route('users.index') }}">Users</a></li> --}}
+                    {{-- @endcan --}}
+                </ul>
+            </nav>
+        </aside>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+        <main class="main-content">
+            <header>
+                <h1>@yield('header')</h1>
+                <div class="user-profile">
+                    @auth
+                        {{ Auth::user()->name }}
+                        <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+                            @csrf
+                            <button type="submit"
+                                style="background:none; border:none; color: var(--color-text-muted); cursor: pointer;">(Logout)</button>
+                        </form>
+                    @else
+                        Guest
+                    @endauth
+                </div>
+            </header>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <div id="flash-messages"></div>
 
-            <!-- Page Content -->
-            <main>
-                @yield('content')
-            </main>
-        </div>
-    </body>
+            @yield('content')
+        </main>
+    </div>
+
+    <script src="{{ asset('js/utils.js') }}"></script>
+    <script src="{{ asset('js/reservations.js') }}"></script>
+    @stack('scripts')
+</body>
+
 </html>

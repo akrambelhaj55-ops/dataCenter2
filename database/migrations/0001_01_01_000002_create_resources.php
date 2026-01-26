@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -16,8 +15,14 @@ return new class extends Migration
             $table->string('name');
             $table->foreignId('category_id')->constrained();
             $table->string('status')->default('available');
-            $table->string('location'); 
-            $table->text('specifications')->nullable(); 
+            $table->string('location');
+            $table->text('specifications')->nullable();
+
+            // Added fields
+            $table->ipAddress('ip_address')->nullable();
+            $table->integer('rack_number')->nullable();
+            $table->integer('unit_position')->nullable();
+
             $table->timestamps();
         });
     }

@@ -11,20 +11,24 @@ class Resource extends Model
         'category_id',
         'location',
         'specifications',
-        'status', 
+        'status',
+        'image_path',
+        'ip_address',
+        'rack_number',
+        'unit_position',
     ];
     public function category()
-{
-    return $this->belongsTo(Category::class);
-}
+    {
+        return $this->belongsTo(Category::class);
+    }
 
-public function reservations()
-{
-    return $this->hasMany(Reservation::class);
-}
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
 
-public function maintenances()
-{
-    return $this->hasMany(Maintenance::class);
+    public function maintenances()
+    {
+        return $this->hasMany(Maintenance::class);
+    }
 }
-} 

@@ -1,0 +1,119 @@
+/* Layouts */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    /* Sidebar | Content */
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: #1a202c;
+    /* Dark Sidebar */
+    color: white;
+    padding: 1rem;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar nav a {
+    color: #cbd5e0;
+    text-decoration: none;
+    display: block;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+}
+
+.sidebar nav a:hover {
+    background-color: #2d3748;
+    color: white;
+}
+
+.main-content {
+    padding: 2rem;
+    background-color: var(--color-bg-body);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* Specific Components */
+.resource-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+.status-available {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.status-busy {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+
+.status-maintenance {
+    background-color: #fefcbf;
+    color: #744210;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+}
+
+/* Utilities */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
