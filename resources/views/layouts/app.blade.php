@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'DataCenter Manager')</title>
     <link rel="stylesheet" href="{{ asset('css/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
@@ -54,6 +54,7 @@
 
     <script src="{{ asset('js/utils.js') }}"></script>
     <script src="{{ asset('js/reservations.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}" defer></script>
     @stack('scripts')
 </body>
 

@@ -21,18 +21,40 @@
 
     <div class="home-container">
         <!-- Header -->
+        <!-- Header -->
         <header class="main-header">
             <a href="{{ route('home') }}" class="logo">DataCenter</a>
 
             <nav class="nav-links">
                 <a href="{{ route('home') }}" class="nav-link">Catalogue des Ressources</a>
-                <a href="{{ route('reservations.index') }}" class="nav-link" style="color: var(--color-primary)">Mes
-                    Réservations</a>
+
+                @auth
+                    @if(in_array(Auth::user()->role, ['admin', 'manager']))
+                        <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+                        <a href="{{ route('resources.index') }}" class="nav-link">Matériel</a>
+                    @endif
+                    <a href="{{ route('reservations.index') }}" class="nav-link" style="color: var(--color-primary)">Mes
+                        Réservations</a>
+                @endauth
             </nav>
 
             <div class="auth-buttons">
                 @auth
-                    <a href="{{ url('/dashboard') }}" class="btn btn-outline">{{ Auth::user()->name }}</a>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <a href="{{ in_array(Auth::user()->role, ['admin', 'manager']) ? route('dashboard') : route('reservations.index') }}"
+                            class="btn btn-primary"
+                            style="background-color: var(--color-bg-subtle); color: var(--color-text-main); border-color: var(--color-border); text-decoration: none;">
+                            {{ Auth::user()->name }} ({{ ucfirst(Auth::user()->role) }})
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-primary"
+                                style="background-color: var(--color-danger); border-color: var(--color-danger);">Déconnexion</button>
+                        </form>
+                    </div>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline" style="text-decoration: none;">Connexion</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary" style="text-decoration: none;">Inscription</a>
                 @endauth
             </div>
         </header>
@@ -62,9 +84,11 @@
                             <tr>
                                 <td>
                                     <div style="font-weight: 600;">
-                                        {{ $reservation->resource->name ?? 'Ressource Inconnue' }}</div>
+                                        {{ $reservation->resource->name ?? 'Ressource Inconnue' }}
+                                    </div>
                                     <div style="font-size: 0.8rem; color: var(--color-text-muted);">
-                                        {{ $reservation->resource->category->name ?? '-' }}</div>
+                                        {{ $reservation->resource->category->name ?? '-' }}
+                                    </div>
                                 </td>
                                 <td>{{ \Carbon\Carbon::parse($reservation->start_date)->format('d/m/Y H:i') }}</td>
                                 <td>{{ \Carbon\Carbon::parse($reservation->end_date)->format('d/m/Y H:i') }}</td>
